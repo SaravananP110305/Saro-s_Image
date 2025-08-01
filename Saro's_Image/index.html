@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saro's Image | Image Search Engine</title>
+    <link rel="icon" type="image/png" href="./assets/Saro's_Image_Logo.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Saro's Image</h1>
+            <p>Search and discover beautiful images from around the web</p>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <div class="search-box">
+                    <input 
+                        type="text"
+                        id="searchInput" 
+                        placeholder="Search for images... (e.g., Train, Nature, City)"
+                        autocomplete="off"
+                    >
+                    <button id="searchBtn" class="search-btn">
+                        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="filters">
+                    <select id="imageCount">
+                        <option value="12">12 Images</option>
+                        <option value="24" selected>24 Images</option>
+                        <option value="36">36 Images</option>
+                        <option value="48">48 Images</option>
+                    </select>
+                    
+                    <select id="imageOrientation">
+                        <option value="">All Orientations</option>
+                        <option value="landscape">Landscape</option>
+                        <option value="portrait">Portrait</option>
+                        <option value="squarish">Square</option>
+                    </select>
+
+                    <select id="sortBy">
+                        <option value="relevant">Most Relevant</option>
+                        <option value="latest">Latest</option>
+                        <option value="popular">Most Popular</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="loadingSpinner" class="loading-container">
+                <div class="spinner"></div>
+                <p>Searching for images...</p>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+
+            <div id="resultsInfo" class="results-info"></div>
+
+            <div id="imageGrid" class="image-grid"></div>
+
+            <button id="loadMoreBtn" class="load-more-btn">Load More Images</button>
+        </main>
+
+        <footer>
+            <p>Powered by Unsplash API</p>
+        </footer>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div class="modal-info">
+            <h3 id="modalTitle"></h3>
+            <p id="modalPhotographer"></p>
+            <div class="modal-actions">
+                <a id="downloadBtn" class="download-btn" download>Download</a>
+                <a id="viewOnUnsplash" class="unsplash-link" target="_blank">View on Unsplash</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
